@@ -1,0 +1,11 @@
+{
+  "domain": "tuya_lan_wizard",
+  "name": "Tuya LAN Wizard",
+  "version": "0.0.1",
+  "documentation": "https://example.com",
+  "requirements": ["tinytuya"],
+  "codeowners": [],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "hub"
+}

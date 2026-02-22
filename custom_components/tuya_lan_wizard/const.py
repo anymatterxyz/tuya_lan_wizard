@@ -1,0 +1,1 @@
+DOMAIN = "tuya_lan_wizard"

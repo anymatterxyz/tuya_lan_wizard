@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "menu_options": {
+          "manual": "Manual setup",
+          "scan": "Scan LAN",
+          "cloud_auth": "Import from Tuya Cloud"
+        }
+      },
+      "cloud_auth": {
+        "title": "Tuya Cloud login",
+        "description": "Read device metadata from Tuya IoT Cloud. Devices are still validated over LAN before save.",
+        "data": {
+          "access_id": "Access ID",
+          "access_secret": "Access Secret",
+          "region": "Region"
+        }
+      },
+      "cloud_pick": {
+        "title": "Pick cloud device",
+        "description": "Select a device imported from Tuya Cloud.",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "cloud_edit": {
+        "title": "Review LAN settings",
+        "description": "Device: {device_id}\nCloud IP: {cloud_ip}\nProduct key: {product_key}\nCategory: {category}\n\nEnter LAN host/local key for read-only probe. Non-LAN IP is blocked by default.",
+        "data": {
+          "host": "Host (LAN IP)",
+          "local_key": "Local key",
+          "name": "Name (optional)",
+          "port": "Port",
+          "protocol_version": "Protocol version"
+        }
+      },
+      "manual": {
+        "title": "Tuya LAN Wizard",
+        "description": "Enter device LAN data. Validation is local only.",
+        "data": {
+          "host": "Host (IP or IP:port)",
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "port": "Port",
+          "protocol_version": "Protocol version",
+          "name": "Name (optional)"
+        }
+      },
+      "scan": {
+        "title": "Scan LAN",
+        "description": "Pick a Tuya device found on your LAN.",
+        "data": {
+          "host": "Device"
+        }
+      },
+
+      "key": {
+        "title": "Enter local key",
+        "description": "Device selected from scan. Enter local key and optional settings.",
+        "data": {
+          "local_key": "Local key",
+          "name": "Name (optional)",
+          "port": "Port",
+          "protocol_version": "Protocol version"
+        }
+      },
+      "confirm": {
+        "title": "Confirm device",
+        "description": "Host: {host}\nDevice: {device_id}\nRequested protocol: {protocol}\nWorking protocol: {probe_version}\nTinytuya detected: {detected_version}\nStatus sample: {status_sample}\nLast error: {probe_error}\nDetail: {error_detail}\n\nPress Confirm to run a read-only check (status) and save only on success.",
+        "data": {
+          "confirm": "Confirm and test connection"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to device.",
+      "not_private_ip": "Host must be a private (LAN) IP address.",
+      "scan_pick_failed": "Could not use selected scan result.",
+      "invalid_auth": "Cloud authentication failed.",
+      "cloud_unreachable": "Cloud API is unavailable.",
+      "no_devices": "No devices returned by cloud account.",
+      "cloud_pick_failed": "Could not use selected cloud device."
+    },
+    "abort": {
+      "user_abort": "Aborted by user."
+    }
+  }
+}

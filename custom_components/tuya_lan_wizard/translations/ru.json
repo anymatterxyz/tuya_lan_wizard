@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "menu_options": {
+          "manual": "Ручная настройка",
+          "scan": "Сканировать LAN",
+          "cloud_auth": "Импорт из Tuya Cloud"
+        }
+      },
+      "cloud_auth": {
+        "title": "Вход в Tuya Cloud",
+        "description": "Чтение метаданных устройств из Tuya IoT Cloud. Перед сохранением устройство все равно проходит LAN-проверку.",
+        "data": {
+          "access_id": "Access ID",
+          "access_secret": "Access Secret",
+          "region": "Регион"
+        }
+      },
+      "cloud_pick": {
+        "title": "Выбор устройства из облака",
+        "description": "Выбери устройство, импортированное из Tuya Cloud.",
+        "data": {
+          "device_id": "Устройство"
+        }
+      },
+      "cloud_edit": {
+        "title": "Проверка LAN-параметров",
+        "description": "Устройство: {device_id}\nCloud IP: {cloud_ip}\nProduct key: {product_key}\nCategory: {category}\n\nВведи LAN host/local key для read-only probe. Нелокальный IP по умолчанию блокируется.",
+        "data": {
+          "host": "Хост (LAN IP)",
+          "local_key": "Local key",
+          "name": "Имя (опционально)",
+          "port": "Порт",
+          "protocol_version": "Версия протокола"
+        }
+      },
+      "manual": {
+        "title": "Tuya LAN Wizard",
+        "description": "Введи LAN-данные устройства. Здесь только локальная валидация.",
+        "data": {
+          "host": "Хост (IP или IP:порт)",
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "port": "Порт",
+          "protocol_version": "Версия протокола",
+          "name": "Имя (опционально)"
+        }
+      },
+      "scan": {
+        "title": "Сканирование LAN",
+        "description": "Выбери устройство Tuya, найденное в локальной сети.",
+        "data": {
+          "host": "Устройство"
+        }
+      },
+      "key": {
+        "title": "Введите local key",
+        "description": "Устройство выбрано из скана. Введите local key и опциональные настройки.",
+        "data": {
+          "local_key": "Local key",
+          "name": "Имя (опционально)",
+          "port": "Порт",
+          "protocol_version": "Версия протокола"
+        }
+      },
+      "confirm": {
+        "title": "Подтверждение устройства",
+        "description": "Хост: {host}\nУстройство: {device_id}\nЗапрошенный протокол: {protocol}\nРабочий протокол: {probe_version}\nTinytuya определил: {detected_version}\nСрез status: {status_sample}\nПоследняя ошибка: {probe_error}\nДеталь: {error_detail}\n\nНажми «Подтвердить», чтобы выполнить read-only проверку (status) и сохранить только при успехе.",
+        "data": {
+          "confirm": "Подтвердить и проверить подключение"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к устройству.",
+      "not_private_ip": "Хост должен быть локальным (LAN) IP-адресом.",
+      "scan_pick_failed": "Не удалось использовать выбранный результат сканирования.",
+      "invalid_auth": "Ошибка авторизации в облаке.",
+      "cloud_unreachable": "Cloud API недоступен.",
+      "no_devices": "Облако не вернуло устройства.",
+      "cloud_pick_failed": "Не удалось использовать выбранное облачное устройство."
+    },
+    "abort": {
+      "user_abort": "Отменено пользователем."
+    }
+  }
+}
