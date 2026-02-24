@@ -4,7 +4,6 @@
       "user": {
         "menu_options": {
           "manual": "Manual setup",
-          "scan": "Scan LAN",
           "cloud_auth": "Import from Tuya Cloud"
         }
       },
@@ -14,14 +13,24 @@
         "data": {
           "access_id": "Access ID",
           "access_secret": "Access Secret",
-          "region": "Region"
+          "region": "Region",
+          "try_fetch_keys": "Try to fetch local keys from device details",
+          "back_to_menu": "Back to main menu"
         }
       },
-      "cloud_pick": {
-        "title": "Pick cloud device",
-        "description": "Select a device imported from Tuya Cloud.",
+      "cloud_select": {
+        "title": "Select devices",
+        "description": "Choose devices to add.",
         "data": {
-          "device_id": "Device"
+          "device_ids": "Devices",
+          "back_to_menu": "Back to main menu"
+        }
+      },
+      "cloud_edit_selected": {
+        "title": "Edit selected devices",
+        "description": "Selected devices:\n{list}\n\nFill host/local key where needed, then continue.",
+        "data": {
+          "back_to_menu": "Back to main menu"
         }
       },
       "cloud_edit": {
@@ -32,7 +41,24 @@
           "local_key": "Local key",
           "name": "Name (optional)",
           "port": "Port",
-          "protocol_version": "Protocol version"
+          "protocol_version": "Protocol version",
+          "back_to_menu": "Back to main menu"
+        }
+      },
+      "cloud_batch_result": {
+        "title": "Batch import result",
+        "description": "Summary: {summary}\nDetails: {details}",
+        "data": {
+          "back_to_menu": "Back to main menu"
+        }
+      },
+      "cloud_fill_hosts": {
+        "title": "Fill LAN hosts",
+        "description": "Devices needing host only: {needs_host}\nDevices missing local key: {missing_key}\n\nOption A: paste mapping as lines `device_id=ip` (or JSON object).\nOption B: paste host candidates (IPs/ranges/CIDR), wizard will match automatically by local key.",
+        "data": {
+          "host_map": "Host mapping",
+          "host_candidates": "Host candidates (optional)",
+          "back_to_menu": "Back to main menu"
         }
       },
       "manual": {
@@ -44,14 +70,16 @@
           "local_key": "Local key",
           "port": "Port",
           "protocol_version": "Protocol version",
-          "name": "Name (optional)"
+          "name": "Name (optional)",
+          "back_to_menu": "Back to main menu"
         }
       },
       "scan": {
         "title": "Scan LAN",
         "description": "Pick a Tuya device found on your LAN.",
         "data": {
-          "host": "Device"
+          "host": "Device",
+          "back_to_menu": "Back to main menu"
         }
       },
 
@@ -62,14 +90,16 @@
           "local_key": "Local key",
           "name": "Name (optional)",
           "port": "Port",
-          "protocol_version": "Protocol version"
+          "protocol_version": "Protocol version",
+          "back_to_menu": "Back to main menu"
         }
       },
       "confirm": {
         "title": "Confirm device",
         "description": "Host: {host}\nDevice: {device_id}\nRequested protocol: {protocol}\nWorking protocol: {probe_version}\nTinytuya detected: {detected_version}\nStatus sample: {status_sample}\nLast error: {probe_error}\nDetail: {error_detail}\n\nPress Confirm to run a read-only check (status) and save only on success.",
         "data": {
-          "confirm": "Confirm and test connection"
+          "confirm": "Confirm and test connection",
+          "back_to_menu": "Back to main menu"
         }
       }
     },
@@ -80,10 +110,25 @@
       "invalid_auth": "Cloud authentication failed.",
       "cloud_unreachable": "Cloud API is unavailable.",
       "no_devices": "No devices returned by cloud account.",
-      "cloud_pick_failed": "Could not use selected cloud device."
+      "cloud_select_failed": "No devices selected."
+      ,
+      "invalid_host_input": "Provide host mapping or host candidates."
     },
     "abort": {
       "user_abort": "Aborted by user."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "create_dp1_switch": "Create DP1 switch",
+          "create_dp14_select": "Create DP14 select",
+          "create_dp16_switch": "Create DP16 switch",
+          "device_profile": "Device profile"
+        }
+      }
+    }
   }
 }
+

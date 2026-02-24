@@ -1,0 +1,34 @@
+debug_cloud_device:
+  name: Debug Cloud Device
+  description: Fetch raw Tuya Cloud payloads for a device and save them to integration debug storage.
+  fields:
+    device_id:
+      name: Device ID
+      description: Tuya device id to inspect in cloud.
+      required: true
+      selector:
+        text:
+    access_id:
+      name: Access ID
+      description: Optional. Uses saved panel auth when omitted.
+      required: false
+      selector:
+        text:
+    access_secret:
+      name: Access Secret
+      description: Optional. Uses saved panel auth when omitted.
+      required: false
+      selector:
+        text:
+    region:
+      name: Region
+      description: Optional. Uses saved panel auth when omitted.
+      required: false
+      default: eu
+      selector:
+        select:
+          options:
+            - eu
+            - us
+            - cn
+            - in

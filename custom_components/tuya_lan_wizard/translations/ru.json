@@ -4,7 +4,6 @@
       "user": {
         "menu_options": {
           "manual": "Ручная настройка",
-          "scan": "Сканировать LAN",
           "cloud_auth": "Импорт из Tuya Cloud"
         }
       },
@@ -14,14 +13,24 @@
         "data": {
           "access_id": "Access ID",
           "access_secret": "Access Secret",
-          "region": "Регион"
+          "region": "Регион",
+          "try_fetch_keys": "Пробовать добирать local key из деталей устройства",
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
-      "cloud_pick": {
-        "title": "Выбор устройства из облака",
-        "description": "Выбери устройство, импортированное из Tuya Cloud.",
+      "cloud_select": {
+        "title": "Выбор устройств",
+        "description": "Выбери устройства для добавления.",
         "data": {
-          "device_id": "Устройство"
+          "device_ids": "Устройства",
+          "back_to_menu": "Вернуться в главное меню"
+        }
+      },
+      "cloud_edit_selected": {
+        "title": "Редактирование выбранных устройств",
+        "description": "Выбранные устройства:\n{list}\n\nЗаполни host/local key, если нужно, и продолжай.",
+        "data": {
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
       "cloud_edit": {
@@ -32,7 +41,24 @@
           "local_key": "Local key",
           "name": "Имя (опционально)",
           "port": "Порт",
-          "protocol_version": "Версия протокола"
+          "protocol_version": "Версия протокола",
+          "back_to_menu": "Вернуться в главное меню"
+        }
+      },
+      "cloud_batch_result": {
+        "title": "Результат пакетного импорта",
+        "description": "Сводка: {summary}\nДетали: {details}",
+        "data": {
+          "back_to_menu": "Вернуться в главное меню"
+        }
+      },
+      "cloud_fill_hosts": {
+        "title": "Заполнить LAN IP",
+        "description": "Устройств, где нужен только host: {needs_host}\nУстройств без local key: {missing_key}\n\nВариант A: вставь соответствие строками `device_id=ip` (или JSON-объект).\nВариант B: вставь список IP/диапазонов/CIDR, мастер сам сопоставит по local key.",
+        "data": {
+          "host_map": "Карта host",
+          "host_candidates": "Кандидаты host (необязательно)",
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
       "manual": {
@@ -44,14 +70,16 @@
           "local_key": "Local key",
           "port": "Порт",
           "protocol_version": "Версия протокола",
-          "name": "Имя (опционально)"
+          "name": "Имя (опционально)",
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
       "scan": {
         "title": "Сканирование LAN",
         "description": "Выбери устройство Tuya, найденное в локальной сети.",
         "data": {
-          "host": "Устройство"
+          "host": "Устройство",
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
       "key": {
@@ -61,14 +89,16 @@
           "local_key": "Local key",
           "name": "Имя (опционально)",
           "port": "Порт",
-          "protocol_version": "Версия протокола"
+          "protocol_version": "Версия протокола",
+          "back_to_menu": "Вернуться в главное меню"
         }
       },
       "confirm": {
         "title": "Подтверждение устройства",
         "description": "Хост: {host}\nУстройство: {device_id}\nЗапрошенный протокол: {protocol}\nРабочий протокол: {probe_version}\nTinytuya определил: {detected_version}\nСрез status: {status_sample}\nПоследняя ошибка: {probe_error}\nДеталь: {error_detail}\n\nНажми «Подтвердить», чтобы выполнить read-only проверку (status) и сохранить только при успехе.",
         "data": {
-          "confirm": "Подтвердить и проверить подключение"
+          "confirm": "Подтвердить и проверить подключение",
+          "back_to_menu": "Вернуться в главное меню"
         }
       }
     },
@@ -79,10 +109,24 @@
       "invalid_auth": "Ошибка авторизации в облаке.",
       "cloud_unreachable": "Cloud API недоступен.",
       "no_devices": "Облако не вернуло устройства.",
-      "cloud_pick_failed": "Не удалось использовать выбранное облачное устройство."
+      "cloud_select_failed": "Ничего не выбрано.",
+      "invalid_host_input": "Нужно указать карту host или кандидаты host."
     },
     "abort": {
       "user_abort": "Отменено пользователем."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "create_dp1_switch": "Создать переключатель DP1",
+          "create_dp14_select": "Создать select DP14",
+          "create_dp16_switch": "Создать переключатель DP16",
+          "device_profile": "Профиль устройства"
+        }
+      }
+    }
   }
 }
+

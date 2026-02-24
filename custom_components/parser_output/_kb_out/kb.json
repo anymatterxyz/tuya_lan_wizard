@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generated_at": "2026-02-23T23:31:36Z",
+  "total_articles": 2,
+  "categories": {
+    "misc": 2
+  },
+  "items": [
+    {
+      "id": "",
+      "title": "_index",
+      "tags": [],
+      "keywords": [],
+      "file": "_index.md",
+      "summary": "- Root: `C:/Users/baleev-a/PycharmProjects/tuya_lan_wizard/custom_components`"
+    },
+    {
+      "id": "",
+      "title": "chunk_001",
+      "tags": [],
+      "keywords": [],
+      "file": "chunk_001.md",
+      "summary": "- Root: `C:/Users/baleev-a/PycharmProjects/tuya_lan_wizard/custom_components`"
+    }
+  ]
+}

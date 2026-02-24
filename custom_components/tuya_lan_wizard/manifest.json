@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "documentation": "https://example.com",
   "requirements": ["tinytuya"],
+  "dependencies": ["panel_custom"],
   "codeowners": [],
   "config_flow": true,
   "iot_class": "local_polling",

@@ -10,11 +10,19 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .services.profile_service import (
+    breezer_dp,
+    friendly_entity_name,
+    known_dps,
+    profile_switch_dps,
+    resolve_profile,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 OPT_DP1_SWITCH = "create_dp1_switch"
 OPT_DP16_SWITCH = "create_dp16_switch"
+OPT_DEVICE_PROFILE = "device_profile"
 
 
 async def async_setup_entry(
@@ -26,12 +34,85 @@ async def async_setup_entry(
     data = store["data"]
     opts = store["options"]
     coordinator = store["coordinator"]
+    effective_data = dict(data)
+    profile_override = str(opts.get(OPT_DEVICE_PROFILE) or "auto").strip()
+    if profile_override and profile_override != "auto":
+        effective_data["profile"] = profile_override
+    dps = known_dps(effective_data)
+    has_known_dps = bool(dps)
+    profile = resolve_profile(effective_data)
+    allowed_switch_dps = set(profile_switch_dps(effective_data))
+    _LOGGER.debug(
+        "Switch setup for %s: profile=%s allowed=%s known=%s",
+        data.get("device_id"),
+        profile,
+        sorted(allowed_switch_dps),
+        sorted(dps),
+    )
 
     entities: list[SwitchEntity] = []
-    if opts.get(OPT_DP1_SWITCH, True):
-        entities.append(TuyaLanWizardDPSwitch(hass, entry, coordinator, data, dp_id=1, suffix="main"))
-    if opts.get(OPT_DP16_SWITCH, True):
-        entities.append(TuyaLanWizardDPSwitch(hass, entry, coordinator, data, dp_id=16, suffix="backlight"))
+    create_power_switch = profile != "breezer"
+    if (
+        create_power_switch
+        and 1 in allowed_switch_dps
+        and opts.get(OPT_DP1_SWITCH, True)
+        and (not has_known_dps or 1 in dps)
+    ):
+        entities.append(
+            TuyaLanWizardDPSwitch(
+                hass,
+                entry,
+                coordinator,
+                data,
+                dp_id=1,
+                suffix="main",
+                profile=profile,
+            )
+        )
+    if (
+        16 in allowed_switch_dps
+        and opts.get(OPT_DP16_SWITCH, True)
+        and (not has_known_dps or 16 in dps)
+    ):
+        entities.append(
+            TuyaLanWizardDPSwitch(
+                hass,
+                entry,
+                coordinator,
+                data,
+                dp_id=16,
+                suffix="backlight",
+                profile=profile,
+            )
+        )
+
+    if profile == "breezer":
+        anion_dp = breezer_dp("anion")
+        heat_dp = breezer_dp("heat")
+        if anion_dp:
+            entities.append(
+                TuyaLanWizardDPSwitch(
+                    hass,
+                    entry,
+                    coordinator,
+                    data,
+                    dp_id=anion_dp,
+                    suffix="anion",
+                    profile=profile,
+                )
+            )
+        if heat_dp:
+            entities.append(
+                TuyaLanWizardDPSwitch(
+                    hass,
+                    entry,
+                    coordinator,
+                    data,
+                    dp_id=heat_dp,
+                    suffix="heat",
+                    profile=profile,
+                )
+            )
 
     if entities:
         async_add_entities(entities)
@@ -40,7 +121,16 @@ async def async_setup_entry(
 class TuyaLanWizardDPSwitch(CoordinatorEntity, SwitchEntity):
     _attr_has_entity_name = True
 
-    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, coordinator, data: dict[str, Any], dp_id: int, suffix: str) -> None:
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        entry: ConfigEntry,
+        coordinator,
+        data: dict[str, Any],
+        dp_id: int,
+        suffix: str,
+        profile: str,
+    ) -> None:
         super().__init__(coordinator)
         self.hass = hass
         self.entry = entry
@@ -51,7 +141,10 @@ class TuyaLanWizardDPSwitch(CoordinatorEntity, SwitchEntity):
         self.suffix = suffix
 
         self._attr_unique_id = f"{self.dev_id}-switch-{self.dp_id}"
-        self._attr_name = self.dev_id[-6:] + f"_{suffix}_dp" + str(self.dp_id)
+        self._attr_name = (
+            friendly_entity_name(profile, "switch", self.dp_id)
+            or self.dev_id[-6:] + f"_{suffix}_dp" + str(self.dp_id)
+        )
 
     @property
     def available(self) -> bool:
